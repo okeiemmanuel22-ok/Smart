@@ -29,7 +29,7 @@ function ProtectedRoute({ component: Component }: { component: React.ComponentTy
   }
 
   if (!user) {
-    setLocation("/login");
+    setTimeout(() => setLocation("/login"), 0);
     return null;
   }
 

@@ -53,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     onSuccess: (data) => {
       queryClient.setQueryData([api.auth.me.path], data);
       toast({ title: "Welcome back", description: "Successfully logged in." });
-      setLocation("/");
+      setTimeout(() => setLocation("/"), 0);
     },
     onError: (error: Error) => {
       toast({ title: "Login Failed", description: error.message, variant: "destructive" });
@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     onSuccess: (data) => {
       queryClient.setQueryData([api.auth.me.path], data);
       toast({ title: "Welcome", description: "Account created successfully." });
-      setLocation("/");
+      setTimeout(() => setLocation("/"), 0);
     },
     onError: (error: Error) => {
       toast({ title: "Registration Failed", description: error.message, variant: "destructive" });
