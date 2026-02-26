@@ -44,7 +44,12 @@ export async function registerRoutes(
       const user = await storage.createUser({ email: input.email, password: hashedPassword });
       
       const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
-      res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === "production" });
+      res.cookie('token', token, { 
+        httpOnly: true, 
+        secure: process.env.NODE_ENV === "production",
+        sameSite: 'lax',
+        path: '/'
+      });
       res.status(201).json(user);
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -58,17 +63,24 @@ export async function registerRoutes(
     try {
       const input = api.auth.login.input.parse(req.body);
       const user = await storage.getUserByEmail(input.email);
+      console.log(`Login attempt for: ${input.email}, user found: ${!!user}`);
       if (!user) {
         return res.status(401).json({ message: "Invalid credentials" });
       }
       
       const valid = await bcrypt.compare(input.password, user.password);
+      console.log(`Password valid: ${valid}`);
       if (!valid) {
         return res.status(401).json({ message: "Invalid credentials" });
       }
 
       const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
-      res.cookie('token', token, { httpOnly: true, secure: process.env.NODE_ENV === "production" });
+      res.cookie('token', token, { 
+        httpOnly: true, 
+        secure: process.env.NODE_ENV === "production",
+        sameSite: 'lax',
+        path: '/'
+      });
       res.json(user);
     } catch (err) {
       res.status(400).json({ message: "Invalid request" });
