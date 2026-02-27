@@ -46,8 +46,8 @@ export async function registerRoutes(
     const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
     res.cookie('token', token, { 
       httpOnly: true, 
-      secure: false, // Set to false for local development on Replit
-      sameSite: 'lax',
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? 'none' : 'lax',
       path: '/'
     });
     res.status(201).json(user);
@@ -77,8 +77,8 @@ export async function registerRoutes(
     const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
     res.cookie('token', token, { 
       httpOnly: true, 
-      secure: false, // Set to false for local development on Replit
-      sameSite: 'lax',
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? 'none' : 'lax',
       path: '/'
     });
     res.json(user);
